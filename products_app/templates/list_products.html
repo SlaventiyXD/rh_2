@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список продуктов</title>
+</head>
+<body>
+<a href="{% url 'add_products' %}">Добавить продукты</a>
+
+<form method="get" action="{% url 'list_products' %}">
+
+    <select name="filter_products">
+        <option value="">Всё</option>
+        <option value="Мясо" {% if filter_products == 'Мясо' %} selected {% endif %}>Мясо</option>
+        <option value="Рыба" {% if filter_products == 'Рыба' %} selected {% endif %}>Рыба</option>
+    </select>
+    <button type="submit">Отфильтровать</button>
+</form>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Цена</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.price }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
